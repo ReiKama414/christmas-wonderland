@@ -1,0 +1,16 @@
+**/node_modules
+**/dist
+.data
+.data-e2e
+.env
+.env.*
+!.env.example
+.git
+.claude
+.relay
+**/CLAUDE.md
+references
+e2e/test-results
+e2e/report
+e2e/visual
+*.log
