@@ -1,0 +1,15 @@
+{
+  "name": "@cw/e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "visual": "node visual/capture.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/pngjs": "^6.0.5",
+    "pngjs": "^7.0.0"
+  }
+}
