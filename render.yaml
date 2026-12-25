@@ -1,3 +1,9 @@
+databases:
+  - name: christmas-wonderland-db
+    plan: free
+    databaseName: christmas_wonderland
+    user: cw_user
+
 services:
   - type: web
     name: christmas-wonderland
@@ -17,3 +23,7 @@ services:
         value: "true"
       - key: ADMIN_TOKEN
         generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: christmas-wonderland-db
+          property: connectionString
