@@ -25,7 +25,7 @@ export function loadConfig(overrides: Partial<Config> = {}): Config {
     publicBaseUrl: env.PUBLIC_BASE_URL ?? 'http://localhost:8787',
     databaseUrl: env.DATABASE_URL ?? '',
     dataDir: resolve(env.DATA_DIR ?? '.data'),
-    uploadLimitMb: Number(env.UPLOAD_LIMIT_MB ?? 12),
+    uploadLimitMb: Number(env.UPLOAD_LIMIT_MB ?? 5),
     s3: env.S3_ENDPOINT
       ? {
           endpoint: env.S3_ENDPOINT,

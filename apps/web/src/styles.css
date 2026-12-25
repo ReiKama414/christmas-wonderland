@@ -381,14 +381,20 @@ button {
 }
 .wt-icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--wt-ink); }
 .wt-lang {
+  display: inline-flex;
+  align-items: center;
   height: 40px;
+  line-height: 36px;
   border-radius: 14px;
   padding: 0 10px;
   background: rgba(255, 249, 240, 0.92);
   border: 2px solid var(--wt-ink);
   box-shadow: 0 3px 0 var(--wt-ink);
+  font-family: var(--font-ui);
   font-size: 14px;
+  font-weight: 700;
   color: var(--wt-ink);
+  cursor: pointer;
 }
 .wt-title {
   font-family: 'Gaegu', var(--cjk), sans-serif;

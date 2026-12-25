@@ -433,14 +433,32 @@ export default function Studio3D() {
   const qualities: Quality[] = ['low', 'medium', 'high', 'ultra'];
   // reference mode: the video's tray is a bar under the room, so the 3D view ends at its top edge
   const barTray = cameraMode === 'orbit' && canEdit && !mobile && !enhanced;
+  const headerRef = useRef<HTMLElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
   const trayRef = useRef<HTMLDivElement>(null);
+  const [headerH, setHeaderH] = useState(0);
+  const [dockH, setDockH] = useState(0);
   const [trayH, setTrayH] = useState(0);
   useEffect(() => {
-    const el = trayRef.current;
-    if (!showUI || cameraMode !== 'orbit' || !canEdit || !el) return setTrayH(0);
-    setTrayH(el.offsetHeight);
-    const ro = new ResizeObserver(() => setTrayH(el.offsetHeight));
-    ro.observe(el);
+    const hEl = headerRef.current;
+    const dEl = dockRef.current;
+    const tEl = trayRef.current;
+    if (!showUI) {
+      setHeaderH(0);
+      setDockH(0);
+      setTrayH(0);
+      return;
+    }
+    const measure = () => {
+      setHeaderH(hEl ? hEl.offsetHeight : 0);
+      setDockH(dEl && cameraMode === 'orbit' && canEdit ? dEl.offsetHeight : 0);
+      setTrayH(tEl && cameraMode === 'orbit' && canEdit ? tEl.offsetHeight : 0);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (hEl) ro.observe(hEl);
+    if (dEl) ro.observe(dEl);
+    if (tEl) ro.observe(tEl);
     return () => ro.disconnect();
   }, [barTray, showUI, cameraMode, canEdit]);
 
@@ -488,7 +506,7 @@ export default function Studio3D() {
       {showUI && (
         <>
           {/* top bar */}
-          <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 p-2 sm:p-3">
+          <header ref={headerRef} className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 p-2 sm:p-3">
             <div className="pointer-events-auto flex min-w-0 items-center gap-2">
               <Link to="/" className="btn btn-icon shrink-0" aria-label={t('back')}>
                 <Icon name="home" />
@@ -557,8 +575,8 @@ export default function Studio3D() {
           {/* left scene panel (desktop, enhanced mode) */}
           {!mobile && enhanced && canEdit && cameraMode === 'orbit' && (
             <aside
-              className="panel scroll-thin absolute left-3 top-20 z-10 hidden w-72 overflow-y-auto md:block"
-              style={{ bottom: trayH > 0 ? trayH + 24 : 16 }}
+              className="panel scroll-thin absolute left-3 z-10 hidden w-72 overflow-y-auto md:block"
+              style={{ top: Math.max(72, headerH + 6), bottom: dockH > 0 ? dockH + 10 : 16 }}
               aria-label={t('properties')}
             >
               <ScenePanel />
@@ -567,8 +585,11 @@ export default function Studio3D() {
           {/* right properties panel */}
           {!mobile && (selected || giftId) && cameraMode === 'orbit' && (
             <aside
-              className="panel scroll-thin absolute right-3 top-20 z-10 hidden w-72 overflow-y-auto md:block"
-              style={{ maxHeight: trayH > 0 ? `calc(100% - 5rem - ${trayH + (barTray ? 12 : 24)}px)` : 'calc(100% - 6rem)' }}
+              className="panel scroll-thin absolute right-3 z-10 hidden w-72 overflow-y-auto md:block"
+              style={{
+                top: Math.max(72, headerH + 6),
+                maxHeight: `calc(100% - ${Math.max(72, headerH + 6) + (dockH > 0 ? dockH + 10 : 16)}px)`,
+              }}
               aria-label={t('properties')}
             >
               {selected ? <OrnamentPanel onClose={() => st.set({ selectedId: null })} /> : giftId && <GiftPanel id={giftId} onClose={() => setGiftId(null)} />}
@@ -577,7 +598,7 @@ export default function Studio3D() {
 
           {/* bottom: tray + hint */}
           {cameraMode === 'orbit' && canEdit && (
-            <div className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-1.5 ${barTray ? 'pt-2' : 'p-2 sm:p-3'}`}>
+            <div ref={dockRef} className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-1.5 ${barTray ? 'pt-2' : 'p-2 sm:p-3'}`}>
               <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-2 text-xs font-bold text-paper/90 drop-shadow">
                 <button className="btn !px-2.5 !py-1 text-xs" onClick={screenshot} data-testid="screenshot">
                   <Icon name="camera" size={14} /> {t('screenshotHint')}

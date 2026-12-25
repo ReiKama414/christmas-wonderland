@@ -36,7 +36,7 @@ export async function buildApp(opts: { cfg: Config; db: Db; storage: Storage; no
   await app.register(multipart, { limits: { files: 1, fields: 10, fieldSize: 1024, parts: 12 } });
   await app.register(websocket, { options: { maxPayload: 1024 * 1024 } });
   await app.register(rateLimit, {
-    max: 300,
+    max: 120,
     timeWindow: '1 minute',
     // the operator (ADMIN_TOKEN / ADMIN_IPS) is exempt, like the IP quota
     allowList: (req) => req.url.startsWith('/uploads/') || req.url.startsWith('/assets/') || isAdmin(req, opts.cfg),

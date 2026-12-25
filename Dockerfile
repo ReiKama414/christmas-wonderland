@@ -17,8 +17,8 @@ COPY packages ./packages
 RUN pnpm --filter @cw/web build
 
 FROM node:${NODE_VERSION}-bookworm-slim AS runtime
-# ffmpeg is optional (server-side WebM -> MP4 for browsers without H.264 WebCodecs)
-ARG WITH_FFMPEG=true
+# ffmpeg is optional (disabled by default to fit 512MB free-tier containers)
+ARG WITH_FFMPEG=false
 RUN if [ "$WITH_FFMPEG" = "true" ]; then apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*; fi
 ENV NODE_ENV=production \
     PORT=8787 \

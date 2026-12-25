@@ -28,38 +28,41 @@ export default function MyWorks() {
   };
   return (
     <div className="min-h-full bg-cream paper-grain" data-testid="my-works">
-      <header className="flex items-center gap-2 border-b-2 border-ink bg-paper px-4 py-3">
-        <Link to="/" className="btn btn-icon btn-ghost" aria-label={t('back')}>
-          <Icon name="home" />
-        </Link>
-        <h1 className="font-display text-2xl">{t('myWorks')}</h1>
-        <span className="flex-1" />
-        <Link to="/studio/3d" className="btn btn-primary">
-          <Icon name="plus" /> 3D
-        </Link>
-        <Link to="/studio/2d" className="btn btn-pine">
-          <Icon name="plus" /> 2D
-        </Link>
-        <label className="btn cursor-pointer">
-          <Icon name="upload" /> {t('importJson')}
-          <input
-            type="file"
-            accept=".json,application/json"
-            className="hidden"
-            onChange={async (e) => {
-              const f = e.target.files?.[0];
-              e.target.value = '';
-              if (!f) return;
-              try {
-                const w = await importJson(f);
-                nav(`/studio/${w.kind}/${w.id}`);
-              } catch (err) {
-                toast((err as Error).message, 'error');
-              }
-            }}
-          />
-        </label>
-        <LangSwitch />
+      <header className="flex flex-wrap items-center gap-2 border-b-2 border-ink bg-paper px-3 py-2.5 sm:px-4 sm:py-3">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <Link to="/" className="btn btn-icon btn-ghost shrink-0" aria-label={t('back')}>
+            <Icon name="home" />
+          </Link>
+          <h1 className="truncate whitespace-nowrap font-display text-xl sm:text-2xl">{t('myWorks')}</h1>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Link to="/studio/3d" className="btn btn-primary shrink-0">
+            <Icon name="plus" /> 3D
+          </Link>
+          <Link to="/studio/2d" className="btn btn-pine shrink-0">
+            <Icon name="plus" /> 2D
+          </Link>
+          <label className="btn shrink-0 cursor-pointer">
+            <Icon name="upload" /> <span className="hidden sm:inline">{t('importJson')}</span>
+            <input
+              type="file"
+              accept=".json,application/json"
+              className="hidden"
+              onChange={async (e) => {
+                const f = e.target.files?.[0];
+                e.target.value = '';
+                if (!f) return;
+                try {
+                  const w = await importJson(f);
+                  nav(`/studio/${w.kind}/${w.id}`);
+                } catch (err) {
+                  toast((err as Error).message, 'error');
+                }
+              }}
+            />
+          </label>
+          <LangSwitch />
+        </div>
       </header>
       <main className="mx-auto max-w-6xl p-4">
         <p className="mb-4 max-w-2xl text-sm font-semibold text-ink-soft">{t('timeCapsuleDesc')}</p>

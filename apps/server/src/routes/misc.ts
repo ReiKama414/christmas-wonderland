@@ -33,8 +33,9 @@ const ADVENT: { asset: string; en: string; zh: string; ja: string }[] = Array.fr
 });
 
 const limit = (max: number) => ({ config: { rateLimit: { max, timeWindow: '1 minute' } } });
-const UPLOADS_PER_IP_PER_DAY = 200;
+const UPLOADS_PER_IP_PER_DAY = 30;
 const TRANSCODE_TIMEOUT_MS = 120_000;
+const TRANSCODE_DISABLED = process.env.DISABLE_TRANSCODE === 'true';
 let transcoding = 0;
 
 export function registerMiscRoutes(app: FastifyInstance, ctx: Ctx) {
@@ -97,6 +98,7 @@ export function registerMiscRoutes(app: FastifyInstance, ctx: Ctx) {
 
   // Server-side MP4 transcoding (WebM -> H.264 MP4) for browsers without WebCodecs H.264.
   app.post('/api/transcode', { bodyLimit: 220 * 1024 * 1024, ...limit(3) }, async (req, reply) => {
+    if (TRANSCODE_DISABLED) return reply.code(501).send({ error: 'TRANSCODE_DISABLED', message: 'Server transcoding is disabled.' });
     // CPU-heavy: one job at a time per server
     if (transcoding >= 1) return reply.code(503).send({ error: 'BUSY', message: 'Another video is being converted, try again shortly.' });
     transcoding++;
@@ -136,6 +138,7 @@ export function registerMiscRoutes(app: FastifyInstance, ctx: Ctx) {
   }
 
   app.get('/api/transcode/available', async () => {
+    if (TRANSCODE_DISABLED) return { available: false };
     const ok = await new Promise<boolean>((resolve) => {
       const p = spawn(ctx.cfg.ffmpegPath, ['-version'], { stdio: 'ignore' });
       p.on('error', () => resolve(false));

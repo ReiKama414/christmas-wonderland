@@ -81,17 +81,17 @@ export function Home() {
 
         <section className="mt-10 grid gap-5 md:grid-cols-2" aria-label="modes">
           <Link to="/studio/3d" className="group panel paper-grain relative flex min-h-56 overflow-hidden !bg-paper text-ink transition-transform hover:-translate-y-1" data-testid="enter-3d">
-            <div className="relative z-10 flex max-w-[60%] flex-col justify-between p-5">
+            <div className="relative z-10 flex max-w-[56%] flex-col justify-between p-5 lg:max-w-[58%]">
               <div>
                 <span className="chip !bg-cranberry !text-snow">3D</span>
-                <h2 className="mt-3 font-display text-3xl">{t('enter3d')}</h2>
+                <h2 className="mt-3 font-display text-2xl sm:text-3xl">{t('enter3d')}</h2>
                 <p className="mt-2 text-sm font-semibold text-ink-soft">{t('enter3dDesc')}</p>
               </div>
               <span className="btn btn-primary mt-4 self-start">
                 {t('open')} <Icon name="chevronDown" className="-rotate-90" />
               </span>
             </div>
-            <svg viewBox="0 0 200 220" className="absolute -right-4 bottom-0 h-[115%] w-auto transition-transform group-hover:scale-105" aria-hidden>
+            <svg viewBox="0 0 200 220" className="pointer-events-none absolute -right-4 bottom-0 h-[100%] w-[44%] object-cover transition-transform group-hover:scale-105 lg:h-[115%] lg:w-auto" preserveAspectRatio="xMaxYMax slice" aria-hidden>
               <rect x="0" y="0" width="200" height="220" fill="#7a1e22" />
               <path d="M0 0h40v220H0z" fill="#a3121e" />
               <path d="M12 0v220M26 0v220" stroke="#7a0c15" strokeWidth="4" />

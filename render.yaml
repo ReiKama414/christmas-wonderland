@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: christmas-wonderland
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/time
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "true"
+      - key: UPLOAD_LIMIT_MB
+        value: "5"
+      - key: DISABLE_TRANSCODE
+        value: "true"
+      - key: ADMIN_TOKEN
+        generateValue: true

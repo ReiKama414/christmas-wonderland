@@ -382,7 +382,7 @@ export default function Studio2D() {
 
   const hasSel = selection.length > 0;
   const tb = (icon: string, label: string, fn: () => void, opts: { disabled?: boolean; testId?: string; pressed?: boolean } = {}) => (
-    <button className="btn btn-icon btn-ghost" onClick={fn} disabled={opts.disabled} aria-label={label} title={label} data-testid={opts.testId} aria-pressed={opts.pressed}>
+    <button className="btn btn-icon btn-ghost shrink-0" onClick={fn} disabled={opts.disabled} aria-label={label} title={label} data-testid={opts.testId} aria-pressed={opts.pressed}>
       <Icon name={icon} />
     </button>
   );
@@ -390,27 +390,27 @@ export default function Studio2D() {
   return (
     <div className="flex h-full flex-col bg-cream" data-testid="studio-2d">
       {/* top toolbar */}
-      <header className="z-20 flex items-center gap-1 border-b-2 border-ink bg-paper px-2 py-1.5">
-        <Link to="/" className="btn btn-icon btn-ghost" aria-label={t('back')}>
+      <header className="z-20 flex items-center gap-1 overflow-hidden border-b-2 border-ink bg-paper px-2 py-1.5">
+        <Link to="/" className="btn btn-icon btn-ghost shrink-0" aria-label={t('back')}>
           <Icon name="home" />
         </Link>
         <input
-          className="min-w-0 max-w-[30vw] rounded-md border-2 border-transparent bg-transparent px-2 py-1 font-display text-lg hover:border-ink/20 focus:border-ink"
+          className="w-24 shrink rounded-md border-2 border-transparent bg-transparent px-1.5 py-1 font-display text-base hover:border-ink/20 focus:border-ink sm:w-32 sm:px-2 sm:text-lg lg:w-36"
           value={work?.title ?? ''}
           onChange={(e) => work && setWork({ ...work, title: e.target.value })}
           onBlur={() => work && saveLocal(work, { title: work.title })}
           aria-label={t('title')}
           data-testid="title-2d"
         />
-        <span className="hidden text-xs font-bold text-ink-soft lg:inline" data-testid="save-state">
+        <span className="hidden shrink-0 whitespace-nowrap text-xs font-bold text-ink-soft lg:inline" data-testid="save-state">
           {saveState === 'saved' ? t('saved') : t('saving')}
         </span>
         {peers.length > 1 && (
-          <span className="chip !bg-pine !text-snow" data-testid="peers">
+          <span className="chip shrink-0 !bg-pine !text-snow" data-testid="peers">
             <Icon name="users" size={14} /> {peers.length}
           </span>
         )}
-        <div className="mx-1 h-6 w-px bg-ink/20" />
+        <div className="mx-1 h-6 w-px shrink-0 bg-ink/20" />
         <div className="scroll-thin flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto">
           {tb('undo', t('undo'), doUndo, { disabled: !st.past.length, testId: 'undo' })}
           {tb('redo', t('redo'), doRedo, { disabled: !st.future.length, testId: 'redo' })}
@@ -421,14 +421,14 @@ export default function Studio2D() {
           {tb('group', t('group'), group, { disabled: selection.length < 2, testId: 'group' })}
           {tb('menu', t('ungroup'), ungroup, { disabled: !selected().some((n) => n.type === 'group'), testId: 'ungroup' })}
           {tb('flip', t('flipH'), () => flip('x'), { disabled: !hasSel, testId: 'flip-h' })}
-          <button className="btn btn-icon btn-ghost" onClick={() => flip('y')} disabled={!hasSel} aria-label={t('flipV')} title={t('flipV')}>
+          <button className="btn btn-icon btn-ghost shrink-0" onClick={() => flip('y')} disabled={!hasSel} aria-label={t('flipV')} title={t('flipV')}>
             <Icon name="flip" className="rotate-90" />
           </button>
           {tb('chevronUp', t('bringForward'), () => order('up'), { disabled: !hasSel, testId: 'forward' })}
           {tb('chevronDown', t('sendBackward'), () => order('down'), { disabled: !hasSel, testId: 'backward' })}
           {tb('lock', t('lock'), () => toggle('locked'), { disabled: !hasSel, testId: 'lock' })}
           {tb('eyeOff', t('hide'), () => toggle('hidden'), { disabled: !hasSel })}
-          <select className="field !w-auto !py-1 text-xs" value="" onChange={(e) => e.target.value && align(e.target.value as 'left')} disabled={!hasSel} aria-label={t('align')} data-testid="align">
+          <select className="field shrink-0 whitespace-nowrap !w-auto !py-1 text-xs" value="" onChange={(e) => e.target.value && align(e.target.value as 'left')} disabled={!hasSel} aria-label={t('align')} data-testid="align">
             <option value="">{t('align')}</option>
             <option value="left">{t('alignLeft')}</option>
             <option value="center">{t('alignCenter')}</option>
@@ -439,20 +439,20 @@ export default function Studio2D() {
           </select>
           {tb('magnet', t('snap'), () => st.set({ snapping: !st.snapping }), { pressed: st.snapping, testId: 'snap' })}
         </div>
-        <button className="btn btn-icon" onClick={() => setExportOpen(true)} aria-label={t('export')} data-testid="open-export">
+        <button className="btn btn-icon shrink-0" onClick={() => setExportOpen(true)} aria-label={t('export')} data-testid="open-export">
           <Icon name="download" />
         </button>
         {role === 'owner' && (
-          <button className="btn btn-primary" onClick={() => setShareOpen(true)} data-testid="open-share">
+          <button className="btn btn-primary shrink-0" onClick={() => setShareOpen(true)} data-testid="open-share">
             <Icon name="share" /> <span className="hidden sm:inline">{t('share')}</span>
           </button>
         )}
         {work?.serverId && (
-          <Link to={`/w/${work.serverId}`} className="btn btn-icon" aria-label={t('wishes')} data-testid="open-wishes">
+          <Link to={`/w/${work.serverId}`} className="btn btn-icon shrink-0" aria-label={t('wishes')} data-testid="open-wishes">
             <Icon name="message" />
           </Link>
         )}
-        <div className="hidden xl:block">
+        <div className="hidden shrink-0 xl:block">
           <LangSwitch />
         </div>
       </header>
@@ -498,29 +498,31 @@ export default function Studio2D() {
       </div>
 
       {/* bottom: animation / timeline control */}
-      <footer className="z-20 flex items-center gap-2 border-t-2 border-ink bg-paper px-2 py-1.5">
-        <button className="btn btn-icon" onClick={() => st.set({ playing: !playing })} aria-label={playing ? t('pause') : t('play')} data-testid="play-toggle">
+      <footer className="z-20 flex flex-wrap items-center gap-x-2 gap-y-1 border-t-2 border-ink bg-paper px-2 py-1.5">
+        <button className="btn btn-icon shrink-0" onClick={() => st.set({ playing: !playing })} aria-label={playing ? t('pause') : t('play')} data-testid="play-toggle">
           <Icon name={playing ? 'pause' : 'play'} />
         </button>
-        <span className="hidden text-xs font-bold sm:inline">{t('timeline')}</span>
-        <label className="flex items-center gap-1 text-xs font-bold">
+        <span className="hidden shrink-0 whitespace-nowrap text-xs font-bold sm:inline">{t('timeline')}</span>
+        <label className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-bold">
           {t('lights')}
-          <input type="range" className="range w-20 sm:w-28" min={0} max={3} step={0.1} value={doc.lights.speed} onChange={(e) => st.commit({ k: 'patch', key: 'lights', value: { ...doc.lights, speed: Number(e.target.value) } })} />
+          <input type="range" className="range w-14 sm:w-28" min={0} max={3} step={0.1} value={doc.lights.speed} onChange={(e) => st.commit({ k: 'patch', key: 'lights', value: { ...doc.lights, speed: Number(e.target.value) } })} />
         </label>
-        <label className="flex items-center gap-1 text-xs font-bold">
+        <label className="flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-bold">
           {t('snow')}
-          <input type="range" className="range w-20 sm:w-28" min={0.1} max={3} step={0.1} value={doc.snow.speed} onChange={(e) => st.commit({ k: 'patch', key: 'snow', value: { ...doc.snow, speed: Number(e.target.value) } })} />
+          <input type="range" className="range w-14 sm:w-28" min={0.1} max={3} step={0.1} value={doc.snow.speed} onChange={(e) => st.commit({ k: 'patch', key: 'snow', value: { ...doc.snow, speed: Number(e.target.value) } })} />
         </label>
         <span className="flex-1" />
-        <button className="btn btn-icon btn-ghost" onClick={() => setZoom(Math.max(0.4, zoom - 0.15))} aria-label="zoom out">
-          −
-        </button>
-        <button className="btn btn-ghost !px-2 text-xs" onClick={() => setZoom(1)} aria-label={t('zoomFit')}>
-          {Math.round(zoom * 100)}%
-        </button>
-        <button className="btn btn-icon btn-ghost" onClick={() => setZoom(Math.min(3, zoom + 0.15))} aria-label="zoom in">
-          +
-        </button>
+        <div className="flex shrink-0 items-center gap-0.5">
+          <button className="btn btn-icon btn-ghost shrink-0" onClick={() => setZoom(Math.max(0.4, zoom - 0.15))} aria-label="zoom out">
+            −
+          </button>
+          <button className="btn btn-ghost shrink-0 !px-2 text-xs" onClick={() => setZoom(1)} aria-label={t('zoomFit')}>
+            {Math.round(zoom * 100)}%
+          </button>
+          <button className="btn btn-icon btn-ghost shrink-0" onClick={() => setZoom(Math.min(3, zoom + 0.15))} aria-label="zoom in">
+            +
+          </button>
+        </div>
       </footer>
 
       {/* mobile touch toolbar + bottom sheets */}
