@@ -14,7 +14,7 @@ COPY e2e/package.json e2e/
 RUN pnpm install --frozen-lockfile
 COPY apps ./apps
 COPY packages ./packages
-RUN pnpm --filter @cw/web build
+RUN pnpm --filter @cw/web build && pnpm --filter @cw/server build
 
 FROM node:${NODE_VERSION}-bookworm-slim AS runtime
 # ffmpeg is optional (disabled by default to fit 512MB free-tier containers)
@@ -32,4 +32,4 @@ WORKDIR /app/apps/server
 EXPOSE 8787
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||8787)+'/api/time').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
-CMD ["node", "--import", "tsx", "src/index.ts"]
+CMD ["node", "--max-old-space-size=192", "dist/index.mjs"]

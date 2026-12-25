@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --outfile=dist/index.mjs --external:fastify --external:@fastify/* --external:@electric-sql/pglite --external:pg --external:@aws-sdk/* --external:zod --external:nanoid --external:ws",
     "start": "tsx src/index.ts",
     "migrate": "tsx src/migrate-cli.ts",
     "typecheck": "tsc --noEmit",
@@ -27,6 +28,7 @@
   "devDependencies": {
     "@types/pg": "^8.23.1",
     "@types/ws": "^8.18.2",
+    "esbuild": "0.28.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
