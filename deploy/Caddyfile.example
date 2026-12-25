@@ -1,0 +1,9 @@
+# Minimal HTTPS reverse proxy. Run Caddy on the host (or add it as a compose service)
+# and set TRUST_PROXY=true + PUBLIC_BASE_URL=https://xmas.example.com in .env.
+xmas.example.com {
+	encode zstd gzip
+	request_body {
+		max_size 230MB
+	}
+	reverse_proxy 127.0.0.1:8787
+}
